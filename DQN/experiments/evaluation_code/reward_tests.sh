@@ -3,8 +3,6 @@
 # uses default seed 42
 # 3h
 
-#!/usr/bin/env bash
-set -euo pipefail
 
 # Resolve paths relative to this script
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

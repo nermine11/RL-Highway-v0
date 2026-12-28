@@ -24,9 +24,8 @@ ROOT_DIR   = SCRIPT_DIR.parent                 # …/highway
 sys.path.insert(0, str(ROOT_DIR))
 sys.path.insert(0, str(SCRIPT_DIR))
 
-from common_config import ENV_NAME
+from common_config import ENV_NAME, DENSITIES
 
-DENSITIES = [0.5, 1.0, 2.0]
 METRICS = [
     'Mean Return',
     'Mean Length',
@@ -38,11 +37,9 @@ METRICS = [
 
 # Matches your repo layout: DQN/ and ppo/
 ALGO_SOURCES = {
-    'DQN': (ROOT_DIR / 'DQN' / 'graphs' / 'graph_data' / 'density_tests', 'dqn_density_{d}.txt'),
-    'PPO': (ROOT_DIR / 'ppo' / 'graphs' / 'graph_data' / 'density_tests', 'ppo_density_{d}.txt'),
+    'DQN': (ROOT_DIR / 'DQN' / 'experiments' / 'graph_data' / 'density_tests', 'dqn_density_{d}.txt'),
+    'PPO': (ROOT_DIR / 'ppo' / 'experiments' / 'graph_data' / 'density_tests', 'ppo_density_{d}.txt'),
 }
-
-
 def extract_mean(filepath: Path) -> dict[str, float]:
     """Read summary metrics only from the MEAN SUMMARY block."""
     vals: dict[str, float] = {}

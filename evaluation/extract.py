@@ -1,11 +1,6 @@
 """
     extract.py; locate and parse learning-curve log files for PPO and DQN.
-
-    Lives in evaluation/, siblings: ppo/ and DQN/ folders.
-        RL/highway/
-        ├── evaluation/        ← this file
-        ├── ppo/graphs/graph_data/highway-v0/ppo/
-        └── DQN/graphs/graph_data/highway-v0/dqn/
+    used by the other graph codes
 """
 import os
 import sys
@@ -19,7 +14,7 @@ from common_config import ENV_NAME
 
 def get_file_locations() -> dict:
     """
-    Locate graph_data for PPO (ppo/) and DQN (dqn/)
+    Locate graph_data for PPO (ppo/) and DQN (DQN/)
 
     Returns:
         dict like {'highway-v0': {
@@ -28,10 +23,10 @@ def get_file_locations() -> dict:
             'dqn':   [seed_X.txt, …],
         }}
     """
-    script_dir = os.path.dirname(os.path.abspath(__file__))          # …/evaluation
+    script_dir = os.path.dirname(os.path.abspath(__file__))  # …/evaluation
 
-    ppo_data = os.path.abspath(os.path.join(script_dir, '..', 'ppo',  'graphs', 'graph_data', 'highway-v0'))
-    dqn_data = os.path.abspath(os.path.join(script_dir, '..', 'DQN',  'graphs', 'graph_data', 'highway-v0'))
+    ppo_data = os.path.abspath(os.path.join(script_dir, '..', 'ppo', 'experiments', 'graph_data', ENV_NAME))
+    dqn_data = os.path.abspath(os.path.join(script_dir, '..', 'DQN', 'experiments', 'graph_data', ENV_NAME))
     print(f"PPO data path: {ppo_data}")
     print(f"DQN data path: {dqn_data}")
 
@@ -41,14 +36,14 @@ def get_file_locations() -> dict:
         'dqn':   [],
     }
 
-    # PPO logs ; ppo/graphs/graph_data/highway-v0/ppo/seed_*.txt
+    # PPO logs : ppo/experiments/graph_data/<ENV_NAME>/ppo/seed_*.txt
     d = os.path.join(ppo_data, 'ppo')
     if os.path.isdir(d):
         env_data['ppo'] = sorted(
             os.path.join(d, f) for f in os.listdir(d) if f.endswith('.txt')
         )
 
-    # DQN logs : DQN/graphs/graph_data/highway-v0/dqn/seed_*.txt
+    # DQN logs : DQN/experiments/graph_data/<ENV_NAME>/dqn/seed_*.txt
     d = os.path.join(dqn_data, 'dqn')
     if os.path.isdir(d):
         env_data['dqn'] = sorted(
