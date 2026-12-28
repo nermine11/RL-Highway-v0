@@ -16,7 +16,7 @@ TOTAL_TIMESTEPS: int = 10_000
 
 
 # ─── Clip test ─────────────────────────────────────────────
-CLIPS: tuple[float, ...] = (0.05, 0.1, 0.2, 0.3, 0.5)
+CLIPS: tuple[float, ...] = (0.05, 0.1, 0.3)
 
 # ─── PPO hyperparameters ────────────────────────────────────────
 TIMESTEPS_PER_BATCH: int = 1000

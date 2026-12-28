@@ -69,13 +69,13 @@ def load_actor(path:str, obs_dim:int, act_dim:int) -> FeedForwardNN:
     return actor
 
 
-def run_episode(actor: FeedForwardNN, env: gym.Env, deterministic:bool, render:bool=False)-> dict[str, Any]:
+def run_episode(actor: FeedForwardNN, env: gym.Env, deterministic:bool, seed:int, render:bool=False)-> dict[str, Any]:
     """
     Run one complete episode of highway-v0 with a trained actor and return
     per-episode driving metrics.
     
     """
-    obs, _ = env.reset()						# Reset the episode to intial state
+    obs, _ = env.reset(seed=seed)						# Reset the episode to intial state
     done:bool = False
 
     speeds = []									# speeds
@@ -100,7 +100,6 @@ def run_episode(actor: FeedForwardNN, env: gym.Env, deterministic:bool, render:b
         done = terminated or truncated
         if render:
             env.render()
-            #time.sleep(0.05)     # 20 FPS — visible per-step playback
         ep_return += float(reward)								# Save the reward from this episode
         speeds.append(float(info.get('speed', 0.0)))			# Save the speed
         crashed = crashed or bool(info.get('crashed', False))	# if we crashed, keep it true for rest of the episode
@@ -137,9 +136,8 @@ def eval_policy(actor_model:str,env:gym.Env, deterministic:bool, n_episodes:int=
     results = []
     # Run for n_episodes
     for i in range(n_episodes):
-        env.reset(seed=seed + i)        # used to initialize the environment’s PRNG (np_random) and the read-only attribute np_random_seed:
-										#  decides the random starting scene of the episode: where the other cars spawn, how fast they start, and which lane they're in
-        ep = run_episode(actor, env, deterministic=deterministic, render=render)
+        ep = run_episode(actor, env, deterministic=deterministic, render=render, seed=seed + i) # seed is used to initialize the environment’s PRNG (np_random) and the read-only attribute np_random_seed:
+										                                                        #  decides the random starting scene of the episode: where the other cars spawn, how fast they start, and which lane they're in
         results.append(ep)
         _log_summary(ep, i)
 

@@ -61,8 +61,8 @@ class PPO:
 									hyperparameters defined below with custom values.
 		"""
 		# Default values for hyperparameters, will need to change later
-		self.timestamps_per_batch 		:int   = 4800      		# Timestamps per batch
-		self.max_timestamps_per_episode :int   = 1600  			# timestamps per episode so 3 episodes per batch
+		self.timesteps_per_batch 		:int   = 4800      		# timesteps per batch
+		self.max_timesteps_per_episode :int   = 1600  			# timesteps per episode so 3 episodes per batch
 		self.gamma                      :float = 0.95           # discount factor
 		self.n_updates_per_iteration    :int   = 5              # number of epochs (chosen randomly)
 		self.clip                       :float = 0.2            # As recommended by the paper
@@ -124,9 +124,9 @@ class PPO:
 			for _ in range(self.n_updates_per_iteration):
 				# epoch code
 				V, curr_log_probs = self.evaluate(batch_obs, batch_actions)    						# calculate pi_theta(a_t | s_t)
-				ratios: torch.Tensor[float] = torch.exp(curr_log_probs - batch_log_probs)           # Calculate the ratio ( number of timestamps per batch, )
-				surr1: torch.Tensor[float]  = ratios * A_k										   	# ( number of timestamps per batch, )
-				surr2 : torch.Tensor[float] = torch.clamp(ratios, 1- self.clip, 1+ self.clip) * A_k # We bind the ratio between clip-1 and clip+1 ( number of timestamps per batch, )
+				ratios: torch.Tensor[float] = torch.exp(curr_log_probs - batch_log_probs)           # Calculate the ratio ( number of timesteps per batch, )
+				surr1: torch.Tensor[float]  = ratios * A_k										   	# ( number of timesteps per batch, )
+				surr2 : torch.Tensor[float] = torch.clamp(ratios, 1- self.clip, 1+ self.clip) * A_k # We bind the ratio between clip-1 and clip+1 ( number of timesteps per batch, )
 				actor_loss  = (-torch.min(surr1, surr2)).mean()				   				#  we take the mean to generate a single loss : thz loss function ion herehttps://stackoverflow.com/questions/46422845/what-is-the-way-to-understand-proximal-policy-optimization-algorithm-in-rl
 				critic_loss = nn.MSELoss()(V, batch_rewards_to_go)							# Critic network :  mean squared error of the predicted
 																							# values at the current epoch, Vᵩ(sₜ), with rewards-to-go.
@@ -172,36 +172,36 @@ class PPO:
 
 		# Batch data
 		batch_obs 				:List[np.ndarray] 				= []   		# batch observations ( contains the states we go through)List[ObsType] usually np.ndarray check more 
-																			# [[dimension of state_1], [dimension of state 2], ..] (number of timestamps per batch, dimension of the state )  (size all list, size inner list) 
+																			# [[dimension of state_1], [dimension of state 2], ..] (number of timesteps per batch, dimension of the state )  (size all list, size inner list) 
 		batch_actions 			:List[np.ndarray]				= []   		# batch actions    										
-																			# [[action_timestamp_1], [action_timestamp_2], ...] (number of timestamps per batch, dimenstion of the action ) 
+																			# [[action_timestamp_1], [action_timestamp_2], ...] (number of timesteps per batch, dimenstion of the action ) 
 
 		batch_log_probs 		:List[torch.Tensor[float]] 		= [] 		# log probs of each action
-																			# [[log_action_timestamp_1], [log_action_timestamp_2], ...] (number of timestamps per batch, 1) 
+																			# [[log_action_timestamp_1], [log_action_timestamp_2], ...] (number of timesteps per batch, 1) 
 
 		batch_rewards    		:List[List[float]] 				= []    	# batch rewards : immedatiate raw rewards
 																			# [[rewards ep_0], [rewards ep_1: 0, 1, 2 ... ], ...] (number of episodes, number of timesteps per episode)
 		batch_rewards_to_go     								= []    	# batch rewards to go: total accumulated future rewards with discount
-																			# (number of timestamps per batch)
+																			# (number of timesteps per batch)
 		batch_lengths      		:List[int]						= []		# episodic lengths in batch 
 																			# (number of timesteps in the episode)
 		t :int = 0
-		while(t < self.timestamps_per_batch):
+		while(t < self.timesteps_per_batch):
 			obs,_					= self.env.reset() 		# Initializes the env and returns the initial state
 			done	   :bool 		= False 				# Indicates the episode is not finished
 			ep_rewards :List[float]	= []					# Rewards per episode
 			# run for one episode
-			# We have (max_timestamps_per_episode) timestamps in one episode
+			# We have (max_timesteps_per_episode) timesteps in one episode
 			# We can have less per episode if interrupted by done
-			for ep_t in range(self.max_timestamps_per_episode):
+			for ep_t in range(self.max_timesteps_per_episode):
 				# If render is specified, render the environment, only run on the first episode in the current rollout
 				if self.render and (self.logger['i_so_far'] % self.render_every_i == 0) and len(batch_lengths) == 0:
 					self.env.render()
 
-				t += 1											 	# Increment timestamps run this batch so far
+				t += 1											 	# Increment timesteps run this batch so far
 				batch_obs.append(obs)								# Save the state
 				action, log_prob = self.get_action(obs) 			# Get action and log_prob of the action
-				next_obs, reward, terminated, truncated, _ = self.env.step(action) # env.step runs one timestamps of the environments dynmaics 
+				next_obs, reward, terminated, truncated, _ = self.env.step(action) # env.step runs one timesteps of the environments dynmaics 
 																					   # ->(observation, reward, terminated, truncated, info).
 				obs  = next_obs
 				done = terminated or truncated	

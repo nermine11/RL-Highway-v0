@@ -68,16 +68,15 @@ def load_model(path: str, obs_dim: int, act_dim: int) -> DQN:
     return model
 
 
-def run_episode(model: DQN, env: gym.Env, deterministic: bool, render: bool = False) -> dict[str, Any]:
+def run_episode(model: DQN, env: gym.Env, seed:int, render: bool = False) -> dict[str, Any]:
     """
     Run one complete episode of highway-v0 with a trained DQN and return
     per-episode driving metrics.
 
     Note: DQN's evaluation is always deterministic (argmax over Q-values)
-    — `deterministic` is accepted for interface parity with PPO's eval_policy
-    but has no effect here (DQN has no policy distribution to sample from).
+
     """
-    obs, _ = env.reset()                         # Reset the episode to initial state
+    obs, _ = env.reset(seed=seed)                         # Reset the episode to initial state
     done: bool = False
 
     speeds = []                                   # speeds
@@ -117,20 +116,12 @@ def run_episode(model: DQN, env: gym.Env, deterministic: bool, render: bool = Fa
     }
 
 
-def eval_policy(actor_model: str, env: gym.Env, deterministic: bool,
+def eval_policy(actor_model: str, env: gym.Env,
                     n_episodes: int = 50, render: bool = False,
                     seed: int = 12345) -> None:
     """
     Evaluate a trained DQN policy on highway-v0 over a fixed number of episodes.
-    Logs per-episode summaries and a mean summary (same format as PPO's eval_policy).
-
-    Parameters:
-        actor_model (str): path to the saved DQN weights (.pth)
-        env (gym.Env): the flattened highway-v0 environment
-        deterministic (bool): for interface parity with PPO — DQN always uses argmax
-        n_episodes (int): number of episodes to evaluate (default 50)
-        render (bool): call env.render() each step (default False)
-        seed (int): base RNG seed — episode i uses seed + i (paired across models)
+    Logs per-episode summaries and a mean summary.
     """
     obs_dim = env.observation_space.shape[0]
     act_dim = env.action_space.n
@@ -140,8 +131,7 @@ def eval_policy(actor_model: str, env: gym.Env, deterministic: bool,
 
     results = []
     for i in range(n_episodes):
-        env.reset(seed=seed + i)        # fixed, distinct seed per episode → paired across models
-        ep = run_episode(model, env, deterministic=deterministic, render=render)
+        ep = run_episode(model, env,render=render,seed = seed + i)
         results.append(ep)
         _log_summary(ep, i)
 

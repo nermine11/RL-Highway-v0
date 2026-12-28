@@ -32,6 +32,7 @@ def get_args():
 						help='path to save critic model weights')
 	parser.add_argument('--density', type=float, default=None,
 						help='vehicles_density override (default: None → env default 1.0)')
+	parser.add_argument('--collision_reward', type=float, default=None, help='Override collision_reward in highway-v0')
 	args = parser.parse_args()
 
 	return args

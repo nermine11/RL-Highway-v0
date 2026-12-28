@@ -95,7 +95,7 @@ def test(args, env, render:bool) -> None:
     print(f"Testing {model_path}", flush=True)
 
     # Evaluate our policy with a separate module, eval_policy
-    eval_policy(actor_model=model_path, env =env, deterministic=True, n_episodes=args.n_episodes, render=render)
+    eval_policy(actor_model=model_path, env =env, n_episodes=args.n_episodes, render=render)
 
 
 def main(args) -> None:
