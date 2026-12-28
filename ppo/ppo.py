@@ -7,7 +7,7 @@ import torch
 from torch.optim import Adam
 from torch import nn
 import time
-
+import os
 """
 For DQN:
 - Weights in neural network are used to take state s and return V or a set of Q values
@@ -91,7 +91,7 @@ class PPO:
 			torch.manual_seed(self.seed)
 			print(f"Successfully set seed to {self.seed}")
 
-	def learn(self, total_timesteps:int, save:bool):
+	def learn(self, total_timesteps:int, save:bool, actor_model_path:str, critic_model_path:str):
 		"""
 		Train the actor and critic networks. Here is where the main PPO algorithm resides.
 		Parameters:
@@ -149,11 +149,12 @@ class PPO:
 			self._log_summary()
 
 			# Save our model if it's time
-			if save:
-				print("saving the model!")
-				torch.save(self.actor.state_dict(), f'models/ppo/ppo_actor.pth')
-				torch.save(self.critic.state_dict(),f'models/ppo/ppo_critic.pth')
-			
+		if save and actor_model_path and critic_model_path:
+			os.makedirs(os.path.dirname(actor_model_path) or '.', exist_ok=True)
+			os.makedirs(os.path.dirname(critic_model_path) or '.', exist_ok=True)
+			print("saving the model!")
+			torch.save(self.actor.state_dict(), actor_model_path)
+			torch.save(self.critic.state_dict(), critic_model_path)
 
 	def rollout(self) -> tuple[torch.Tensor,torch.Tensor,torch.Tensor,torch.Tensor, List[int]]:
 		"""

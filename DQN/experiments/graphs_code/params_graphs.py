@@ -1,8 +1,6 @@
 """
     Plot DQN hyperparameter sensitivity sweeps.
-    Three separate figures : one for lr, one for gamma, one for eps_decay.
-
-
+    Three separate figures: one for lr, one for gamma, one for eps_decay.
 """
 import sys
 from pathlib import Path
@@ -10,39 +8,39 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 # Paths
-SCRIPT_DIR = Path(__file__).resolve().parent          # …/DQN/graphs/graphs_code
-GRAPHS_DIR = SCRIPT_DIR.parent                         # …/DQN/graphs
-DQN_DIR    = GRAPHS_DIR.parent                         # …/DQN
-ROOT_DIR   = DQN_DIR.parent                            # …/highway
-EVAL_DIR   = ROOT_DIR / 'evaluation'
+SCRIPT_DIR      = Path(__file__).resolve().parent   # …/DQN/experiments/graphs_code
+EXPERIMENTS_DIR = SCRIPT_DIR.parent                 # …/DQN/experiments
+DQN_DIR         = EXPERIMENTS_DIR.parent            # …/DQN
+ROOT_DIR        = DQN_DIR.parent                    # …/highway
+EVAL_DIR        = ROOT_DIR / 'evaluation'
 
-# put the folders on sys.path before importing them
+# Put the folders on sys.path before importing them
 sys.path.insert(0, str(ROOT_DIR))    # common_config.py
 sys.path.insert(0, str(EVAL_DIR))    # evaluation/extract.py
 
 from common_config import ENV_NAME
 from extract import extract_ppo_data
 
-SWEEP_DIR = GRAPHS_DIR / 'graph_data' / 'param_sweep'
+SWEEP_DIR = EXPERIMENTS_DIR / 'graph_data' / 'param_sweep'
 SEED      = 42
 COLORS    = plt.cm.tab10.colors
 
 
 def extract_value(filename: str, prefix: str) -> str:
-    """'lr_1e-4_seed_42.txt' + prefix 'lr' → '1e-4'"""
+    """'lr_1e-4.txt' + prefix 'lr' → '1e-4' (also handles '_seed_42' if present)"""
     stem = filename.replace('.txt', '')
-    s    = stem[len(prefix) + 1:]           # strip 'lr_' → '1e-4_seed_42'
-    return s.split('_seed_')[0]              # → '1e-4'
+    s    = stem[len(prefix) + 1:]           # strip 'lr_'
+    return s.split('_seed_')[0]
 
 
 def plot_one_sweep(prefix: str, title: str) -> None:
     """Plot one sweep — one curve per value."""
     files = sorted(
-        SWEEP_DIR.glob(f"{prefix}_*_seed_{SEED}.txt"),
+        SWEEP_DIR.glob(f"{prefix}_*.txt"),
         key=lambda f: float(extract_value(f.name, prefix)),    # numeric sort
     )
     if not files:
-        print(f"skip: no files matching {prefix}_*_seed_{SEED}.txt in {SWEEP_DIR}")
+        print(f"skip: no files matching {prefix}_*.txt in {SWEEP_DIR}")
         return
 
     fig, ax = plt.subplots(figsize=(10, 6))

@@ -26,6 +26,12 @@ def get_args():
 	parser.add_argument('--critic_model', dest='critic_model', type=str, default='', help='your critic model filename')   # your critic model filename
 	parser.add_argument('--save', action=argparse.BooleanOptionalAction, default=True,
 						help='save model weights after training (default: True)')
+	parser.add_argument('--save_actor_model_path', dest='actor_model_path', type=str, default='',
+                    help='path to save actor model weights')
+	parser.add_argument('--save_critic_model_path', dest='critic_model_path', type=str, default='',
+						help='path to save critic model weights')
+	parser.add_argument('--density', type=float, default=None,
+						help='vehicles_density override (default: None → env default 1.0)')
 	args = parser.parse_args()
 
 	return args

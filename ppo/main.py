@@ -51,8 +51,13 @@ def train(args, env, hyperparameters, actor_model, critic_model):
 		print(f"Training from scratch.", flush=True)
 
 	# Train the PPO model with a specified total timesteps
-	model.learn(args.save, total_timesteps=Config.TOTAL_TIMESTEPS)
-
+	model.learn(
+		total_timesteps=Config.TOTAL_TIMESTEPS,
+		save=args.save,
+		actor_model_path=args.actor_model_path,
+		critic_model_path=args.critic_model_path,
+	)
+	
 def test(env:gym.Env, actor_model:str, n_episodes:int)-> None:
 	"""
 		Tests the model.
@@ -105,9 +110,19 @@ def main(args):
 		'ent_coef':                  Config.ENT_COEF,
 		'num_minibatches':           Config.NUM_MINIBATCHES,
 	}
+	 # build env config with density override if given
+	config = {}
+	if args.density is not None:
+		config["vehicles_density"] = args.density
+	if args.collision_reward is not None:
+		config["collision_reward"] = args.collision_reward	
+		config["normalize_reward"] = False
 
-	# Creates the environment we'll be running
-	env = FlattenObservation(gym.make('highway-v0',  render_mode='human' if args.mode == 'test' else 'rgb_array'))
+    # Creates the environment we'll be running
+	env = FlattenObservation(gym.make(Config.ENV_NAME,  
+                                      render_mode='human' if args.mode == 'test' else 'rgb_array', 
+                                      config=config))
+	
 	# Train or test, depending on the mode specified
 	if args.mode == 'train':
 		train(args, env=env, hyperparameters=hyperparameters, actor_model=args.actor_model, critic_model=args.critic_model)
