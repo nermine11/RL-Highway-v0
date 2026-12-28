@@ -1,9 +1,15 @@
 #!/bin/bash
 # train and evaluate DQN at different collision penalties
+# uses default seed 42
+
+# Resolve paths relative to this script
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DQN_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+cd "$DQN_DIR"
 
 PENALTIES=(-5 -20)
-OUT_DIR="./graphs/graph_data/reward_tests"
-MODEL_DIR="./models/reward_tests"
+OUT_DIR="$DQN_DIR/experiments/graph_data/reward_tests"
+MODEL_DIR="$DQN_DIR/models/reward_tests"
 
 mkdir -p "$OUT_DIR" "$MODEL_DIR"
 
@@ -20,9 +26,10 @@ for pen in "${PENALTIES[@]}"; do
         --collision_reward "$pen" \
         > "$OUT_DIR/reward_test${pen}.txt" 2>&1
 done
-    echo "════ testing collision_reward=-1 ════"
+# this is written separately since we already trained on reward -1 ( to gain time of training)
+echo "════ Testing collision_reward=-1 ════"
 uv run main.py --mode test \
-    --model "./models/highway_dqn.pth" \
+    --model "$DQN_DIR/models/dqn/highway_dqn_seed_42.pth" \
     > "$OUT_DIR/reward_test-1.txt" 2>&1
 
-echo "Done :logs in $OUT_DIR"
+echo "Done — logs in $OUT_DIR"

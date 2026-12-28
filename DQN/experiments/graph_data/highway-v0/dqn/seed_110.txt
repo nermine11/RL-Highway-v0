@@ -468,3 +468,76 @@ Timesteps So Far: 88690
 Iteration took: 197.29 secs
 ------------------------------------------------------
 
+
+-------------------- Iteration #53 --------------------
+Average Episodic Length: 39.26
+Average Episodic Return: 28.62
+Average Loss: 4.98241
+Timesteps So Far: 90653
+Iteration took: 191.17 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #54 --------------------
+Average Episodic Length: 38.94
+Average Episodic Return: 28.66
+Average Loss: 4.7548
+Timesteps So Far: 92600
+Iteration took: 189.09 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #55 --------------------
+Average Episodic Length: 39.68
+Average Episodic Return: 29.53
+Average Loss: 5.27598
+Timesteps So Far: 94584
+Iteration took: 193.75 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #56 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.87
+Average Loss: 4.98661
+Timesteps So Far: 96584
+Iteration took: 193.87 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #57 --------------------
+Average Episodic Length: 39.42
+Average Episodic Return: 29.51
+Average Loss: 5.06336
+Timesteps So Far: 98555
+Iteration took: 195.5 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #58 --------------------
+Average Episodic Length: 38.88
+Average Episodic Return: 28.83
+Average Loss: 5.05315
+Timesteps So Far: 100499
+Iteration took: 193.35 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #59 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.89
+Average Loss: 4.56416
+Timesteps So Far: 102499
+Iteration took: 199.82 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #60 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.61
+Average Loss: 3.64818
+Timesteps So Far: 104499
+Iteration took: 199.75 secs
+------------------------------------------------------
+
+Saved model to disk
