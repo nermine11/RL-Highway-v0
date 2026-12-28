@@ -4,11 +4,12 @@
 # Resolve paths relative to this script
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DQN_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
+ROOT_DIR="$(cd "$DQN_DIR/.." && pwd)"
 cd "$DQN_DIR"
 
 MODEL="$DQN_DIR/models/dqn/highway_dqn_seed_42.pth"
-DENSITIES=(0.5 1.0 2.0)
-N_EVAL_EPISODES=50
+DENSITIES=($(PYTHONPATH="$ROOT_DIR" uv run python -c "import common_config; print(' '.join(map(str, common_config.DENSITIES)))"))
+N_EVAL_EPISODES=$(PYTHONPATH="$ROOT_DIR" uv run python -c "import common_config; print(common_config.N_EVAL_EPISODES)")
 OUT_DIR="$DQN_DIR/experiments/graph_data/density_tests"
 
 if [ ! -f "$MODEL" ]; then
