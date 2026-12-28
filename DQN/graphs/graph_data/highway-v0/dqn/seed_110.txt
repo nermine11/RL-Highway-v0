@@ -1,0 +1,470 @@
+Training DQN
+Training from scratch.
+
+-------------------- Iteration #1 --------------------
+Average Episodic Length: 16.26
+Average Episodic Return: 12.51
+Average Loss: 0.0378
+Timesteps So Far: 813
+Iteration took: 77.57 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #2 --------------------
+Average Episodic Length: 11.32
+Average Episodic Return: 8.62
+Average Loss: 0.09706
+Timesteps So Far: 1379
+Iteration took: 54.53 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #3 --------------------
+Average Episodic Length: 11.72
+Average Episodic Return: 9.1
+Average Loss: 0.13701
+Timesteps So Far: 1965
+Iteration took: 56.02 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #4 --------------------
+Average Episodic Length: 12.4
+Average Episodic Return: 9.74
+Average Loss: 0.25942
+Timesteps So Far: 2585
+Iteration took: 59.75 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #5 --------------------
+Average Episodic Length: 13.24
+Average Episodic Return: 10.24
+Average Loss: 0.29467
+Timesteps So Far: 3247
+Iteration took: 64.23 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #6 --------------------
+Average Episodic Length: 14.28
+Average Episodic Return: 11.52
+Average Loss: 0.37239
+Timesteps So Far: 3961
+Iteration took: 68.99 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #7 --------------------
+Average Episodic Length: 13.22
+Average Episodic Return: 10.67
+Average Loss: 0.53497
+Timesteps So Far: 4622
+Iteration took: 64.05 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #8 --------------------
+Average Episodic Length: 16.14
+Average Episodic Return: 12.9
+Average Loss: 0.64362
+Timesteps So Far: 5429
+Iteration took: 76.97 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #9 --------------------
+Average Episodic Length: 19.16
+Average Episodic Return: 15.42
+Average Loss: 0.81505
+Timesteps So Far: 6387
+Iteration took: 92.59 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #10 --------------------
+Average Episodic Length: 22.94
+Average Episodic Return: 17.66
+Average Loss: 0.95246
+Timesteps So Far: 7534
+Iteration took: 110.72 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #11 --------------------
+Average Episodic Length: 25.08
+Average Episodic Return: 18.95
+Average Loss: 1.06569
+Timesteps So Far: 8788
+Iteration took: 120.25 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #12 --------------------
+Average Episodic Length: 33.66
+Average Episodic Return: 25.56
+Average Loss: 1.21003
+Timesteps So Far: 10471
+Iteration took: 161.28 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #13 --------------------
+Average Episodic Length: 34.98
+Average Episodic Return: 26.13
+Average Loss: 1.35045
+Timesteps So Far: 12220
+Iteration took: 168.1 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #14 --------------------
+Average Episodic Length: 35.82
+Average Episodic Return: 26.37
+Average Loss: 1.52826
+Timesteps So Far: 14011
+Iteration took: 173.23 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #15 --------------------
+Average Episodic Length: 35.98
+Average Episodic Return: 26.46
+Average Loss: 1.85055
+Timesteps So Far: 15810
+Iteration took: 171.73 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #16 --------------------
+Average Episodic Length: 36.38
+Average Episodic Return: 26.81
+Average Loss: 2.06278
+Timesteps So Far: 17629
+Iteration took: 174.77 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #17 --------------------
+Average Episodic Length: 38.94
+Average Episodic Return: 28.65
+Average Loss: 2.33143
+Timesteps So Far: 19576
+Iteration took: 186.36 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #18 --------------------
+Average Episodic Length: 39.68
+Average Episodic Return: 28.78
+Average Loss: 2.54715
+Timesteps So Far: 21560
+Iteration took: 190.79 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #19 --------------------
+Average Episodic Length: 38.76
+Average Episodic Return: 29.04
+Average Loss: 2.77901
+Timesteps So Far: 23498
+Iteration took: 185.7 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #20 --------------------
+Average Episodic Length: 38.46
+Average Episodic Return: 28.38
+Average Loss: 2.87234
+Timesteps So Far: 25421
+Iteration took: 186.09 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #21 --------------------
+Average Episodic Length: 39.04
+Average Episodic Return: 28.64
+Average Loss: 2.98403
+Timesteps So Far: 27373
+Iteration took: 188.18 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #22 --------------------
+Average Episodic Length: 39.6
+Average Episodic Return: 28.64
+Average Loss: 3.16705
+Timesteps So Far: 29353
+Iteration took: 191.46 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #23 --------------------
+Average Episodic Length: 39.94
+Average Episodic Return: 29.56
+Average Loss: 3.35927
+Timesteps So Far: 31350
+Iteration took: 192.74 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #24 --------------------
+Average Episodic Length: 39.56
+Average Episodic Return: 29.34
+Average Loss: 3.6143
+Timesteps So Far: 33328
+Iteration took: 189.71 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #25 --------------------
+Average Episodic Length: 38.78
+Average Episodic Return: 28.88
+Average Loss: 3.64938
+Timesteps So Far: 35267
+Iteration took: 186.54 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #26 --------------------
+Average Episodic Length: 38.48
+Average Episodic Return: 28.58
+Average Loss: 4.14702
+Timesteps So Far: 37191
+Iteration took: 184.06 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #27 --------------------
+Average Episodic Length: 39.38
+Average Episodic Return: 29.06
+Average Loss: 3.93556
+Timesteps So Far: 39160
+Iteration took: 189.29 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #28 --------------------
+Average Episodic Length: 39.54
+Average Episodic Return: 28.89
+Average Loss: 4.21521
+Timesteps So Far: 41137
+Iteration took: 192.72 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #29 --------------------
+Average Episodic Length: 39.02
+Average Episodic Return: 28.55
+Average Loss: 4.31336
+Timesteps So Far: 43088
+Iteration took: 8357.8 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #30 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.73
+Average Loss: 4.11359
+Timesteps So Far: 45088
+Iteration took: 192.79 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #31 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.6
+Average Loss: 4.416
+Timesteps So Far: 47088
+Iteration took: 192.44 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #32 --------------------
+Average Episodic Length: 39.26
+Average Episodic Return: 29.73
+Average Loss: 5.1593
+Timesteps So Far: 49051
+Iteration took: 189.46 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #33 --------------------
+Average Episodic Length: 39.16
+Average Episodic Return: 29.37
+Average Loss: 4.82555
+Timesteps So Far: 51009
+Iteration took: 188.44 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #34 --------------------
+Average Episodic Length: 39.46
+Average Episodic Return: 29.41
+Average Loss: 4.82565
+Timesteps So Far: 52982
+Iteration took: 191.76 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #35 --------------------
+Average Episodic Length: 39.18
+Average Episodic Return: 29.2
+Average Loss: 5.18014
+Timesteps So Far: 54941
+Iteration took: 190.85 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #36 --------------------
+Average Episodic Length: 39.96
+Average Episodic Return: 29.22
+Average Loss: 4.72882
+Timesteps So Far: 56939
+Iteration took: 192.74 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #37 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 28.93
+Average Loss: 5.04589
+Timesteps So Far: 58939
+Iteration took: 191.9 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #38 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.23
+Average Loss: 5.0294
+Timesteps So Far: 60939
+Iteration took: 193.36 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #39 --------------------
+Average Episodic Length: 39.48
+Average Episodic Return: 28.78
+Average Loss: 4.80512
+Timesteps So Far: 62913
+Iteration took: 190.9 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #40 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.54
+Average Loss: 5.21815
+Timesteps So Far: 64913
+Iteration took: 193.69 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #41 --------------------
+Average Episodic Length: 39.46
+Average Episodic Return: 29.21
+Average Loss: 4.85714
+Timesteps So Far: 66886
+Iteration took: 190.97 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #42 --------------------
+Average Episodic Length: 39.44
+Average Episodic Return: 29.27
+Average Loss: 4.80142
+Timesteps So Far: 68858
+Iteration took: 191.42 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #43 --------------------
+Average Episodic Length: 39.62
+Average Episodic Return: 29.31
+Average Loss: 4.98861
+Timesteps So Far: 70839
+Iteration took: 191.0 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #44 --------------------
+Average Episodic Length: 39.32
+Average Episodic Return: 29.21
+Average Loss: 4.97327
+Timesteps So Far: 72805
+Iteration took: 191.39 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #45 --------------------
+Average Episodic Length: 37.7
+Average Episodic Return: 28.26
+Average Loss: 4.93219
+Timesteps So Far: 74690
+Iteration took: 182.59 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #46 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.41
+Average Loss: 4.73784
+Timesteps So Far: 76690
+Iteration took: 192.47 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #47 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.5
+Average Loss: 4.81298
+Timesteps So Far: 78690
+Iteration took: 192.47 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #48 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 30.02
+Average Loss: 5.13589
+Timesteps So Far: 80690
+Iteration took: 192.54 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #49 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.65
+Average Loss: 5.32558
+Timesteps So Far: 82690
+Iteration took: 192.55 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #50 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.58
+Average Loss: 4.86488
+Timesteps So Far: 84690
+Iteration took: 192.62 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #51 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.65
+Average Loss: 4.4577
+Timesteps So Far: 86690
+Iteration took: 193.8 secs
+------------------------------------------------------
+
+
+-------------------- Iteration #52 --------------------
+Average Episodic Length: 40.0
+Average Episodic Return: 29.61
+Average Loss: 4.49931
+Timesteps So Far: 88690
+Iteration took: 197.29 secs
+------------------------------------------------------
+

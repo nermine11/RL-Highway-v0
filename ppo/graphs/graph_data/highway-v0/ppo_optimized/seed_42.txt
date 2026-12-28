@@ -1,0 +1,52 @@
+Successfully set seed to 42
+[learn] starting, total=20000
+
+-------------------- Iteration #1 --------------------
+Average Episodic Length: 12.51
+Average Episodic Return: 9.71
+Average Loss: -0.02015
+Timesteps So Far: 4830
+Iteration took: 459.11 secs
+------------------------------------------------------
+
+saving the model!
+
+-------------------- Iteration #2 --------------------
+Average Episodic Length: 15.56
+Average Episodic Return: 11.76
+Average Loss: -0.02723
+Timesteps So Far: 9637
+Iteration took: 452.33 secs
+------------------------------------------------------
+
+saving the model!
+
+-------------------- Iteration #3 --------------------
+Average Episodic Length: 19.77
+Average Episodic Return: 14.78
+Average Loss: 0.02987
+Timesteps So Far: 14460
+Iteration took: 453.15 secs
+------------------------------------------------------
+
+saving the model!
+
+-------------------- Iteration #4 --------------------
+Average Episodic Length: 24.53
+Average Episodic Return: 18.19
+Average Loss: -0.00786
+Timesteps So Far: 19268
+Iteration took: 450.28 secs
+------------------------------------------------------
+
+saving the model!
+
+-------------------- Iteration #5 --------------------
+Average Episodic Length: 27.19
+Average Episodic Return: 19.87
+Average Loss: -0.02149
+Timesteps So Far: 24107
+Iteration took: 450.18 secs
+------------------------------------------------------
+
+saving the model!

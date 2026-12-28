@@ -1,0 +1,52 @@
+Successfully set seed to 110
+Learning... Running 1600 timesteps per episode, 4800 timesteps per batch for a total of 20000 timesteps
+Rolling out ...
+-------------------- Iteration #1 --------------------
+Average Episodic Length: 13.75
+Average Episodic Return: 10.47
+Average Loss: -0.01146
+Timesteps So Far: 4811
+Iteration took: 452.46 secs
+------------------------------------------------------
+
+saving the model!
+Rolling out ...
+-------------------- Iteration #2 --------------------
+Average Episodic Length: 15.2
+Average Episodic Return: 11.43
+Average Loss: -0.00273
+Timesteps So Far: 9615
+Iteration took: 452.07 secs
+------------------------------------------------------
+
+saving the model!
+Rolling out ...
+-------------------- Iteration #3 --------------------
+Average Episodic Length: 20.12
+Average Episodic Return: 15.18
+Average Loss: -0.00867
+Timesteps So Far: 14443
+Iteration took: 452.62 secs
+------------------------------------------------------
+
+saving the model!
+Rolling out ...
+-------------------- Iteration #4 --------------------
+Average Episodic Length: 24.12
+Average Episodic Return: 17.92
+Average Loss: -0.00582
+Timesteps So Far: 19268
+Iteration took: 450.77 secs
+------------------------------------------------------
+
+saving the model!
+Rolling out ...
+-------------------- Iteration #5 --------------------
+Average Episodic Length: 29.85
+Average Episodic Return: 21.99
+Average Loss: -0.00233
+Timesteps So Far: 24103
+Iteration took: 451.63 secs
+------------------------------------------------------
+
+saving the model!
