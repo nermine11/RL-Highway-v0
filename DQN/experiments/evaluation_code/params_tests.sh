@@ -1,6 +1,7 @@
 #!/bin/bash
 # DQN hyperparameter sensitivity sweep 
 # default seed 42
+# 5h
 
 # Resolve paths relative to this script
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
