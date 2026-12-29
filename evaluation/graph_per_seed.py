@@ -69,13 +69,13 @@ def plot_seeds(variant: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description='Plot per-seed learning curves for highway-v0 (PPO or DQN)'
+        description='Plot per-seed learning curves for highway-v0 (PPO or DDQN)'
     )
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--ppo', dest='variant', action='store_const',
                        const='ppo', help='Plot PPO per-seed curves')
     group.add_argument('--dqn', dest='variant', action='store_const',
-                       const='dqn', help='Plot DQN per-seed curves')
+                       const='dqn', help='Plot DDQN per-seed curves')
     args = parser.parse_args()
 
     plot_seeds(args.variant)

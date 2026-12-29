@@ -12,14 +12,14 @@ from common_config import SEEDS, ENV_NAME
 
 
 # ─── Training run ───────────────────────────────────────────────
-TOTAL_TIMESTEPS: int = 10_000
+TOTAL_TIMESTEPS: int = 100_000
 
 
 # ─── Clip test ─────────────────────────────────────────────
 CLIPS: tuple[float, ...] = (0.05, 0.1, 0.3)
 
 # ─── PPO hyperparameters ────────────────────────────────────────
-TIMESTEPS_PER_BATCH: int = 1000
+TIMESTEPS_PER_BATCH: int = 2000
 MAX_TIMESTEPS_PER_EPISODE: int = 1600
 GAMMA: float = 0.95
 N_UPDATES_PER_ITERATION: int = 5
