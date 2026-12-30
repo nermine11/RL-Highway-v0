@@ -1,6 +1,6 @@
 import Config 
 from Replay_buffer import ReplayBuffer
-from highway.DDQN.DDQN_model import DQN
+from highway.DDQN.DDQN_model import DDQN
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -8,8 +8,8 @@ from collections import deque
 import numpy as np
 import time
 
-class DQNTrainer:
-    def __init__(self, env, main_network: DQN, target_network:DQN, optimizer, replay_buffer:ReplayBuffer, gamma, batch_size, target_update_frequency,epsilon,       
+class DDQNTrainer:
+    def __init__(self, env, main_network: DDQN, target_network:DDQN, optimizer, replay_buffer:ReplayBuffer, gamma, batch_size, target_update_frequency,epsilon,       
         eps_decay ,
         log_freq,
         model_path) -> None:
@@ -68,7 +68,7 @@ class DQNTrainer:
 
     def train(self, num_episodes:int, save, save_video=Config.SAVE_VIDEO) -> float:
         """
-        Training loop to train our DQN
+        Training loop to train our DDQN
         Inside the training loop, the agent interacts with the environment, collects experiences, updates the network and tracks performance
         Parameters:
             num_episodes(int): number of episodes

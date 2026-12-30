@@ -1,25 +1,28 @@
-# evaluation/graph_reward.py
+# evaluation/rewards.py
 
 """
 Plot reward-sweep learning curves (return vs. timesteps) and
-evaluation test results (MEAN SUMMARY) for PPO and/or DQN.
+evaluation test results (MEAN SUMMARY) for PPO and/or DDQN.
 
 Usage:
     # PPO only
-    uv run python evaluation/graph_reward.py --ppo
+    uv run python rewards.py --ppo
 
-    # DQN only
-    uv run python evaluation/graph_reward.py --dqn
+    # DDQN only
+    uv run python rewards.py --ddqn
 
     # Both (separate figures for each)
-    uv run python evaluation/graph_reward.py --ppo --dqn
+    uv run python rewards.py --ppo --ddqn
 """
+
+from __future__ import annotations
 
 import argparse
 import sys
 from pathlib import Path
-import numpy as np
+
 import matplotlib.pyplot as plt
+import numpy as np
 
 SCRIPT_DIR = Path(__file__).resolve().parent   # …/highway/evaluation
 ROOT_DIR   = SCRIPT_DIR.parent                 # …/highway
@@ -28,6 +31,8 @@ sys.path.insert(0, str(SCRIPT_DIR))
 
 from common_config import ENV_NAME, PENALTIES
 from extract import extract_ppo_data
+
+DEFAULT_PENALTY = -1
 
 METRICS = [
     'Mean Return',
@@ -38,17 +43,18 @@ METRICS = [
     'Collision Rate',
 ]
 
-# Adjust the filename patterns if your reward_tests.sh uses different names
 ALGO_SOURCES = {
     'PPO': {
-        'dir': ROOT_DIR / 'ppo' / 'experiments' / 'graph_data' / 'reward_tests',
-        'train_pattern': 'ppo_reward_{p}_train.txt',
-        'test_pattern':  'ppo_reward_{p}_test.txt',
+        'dir': ROOT_DIR / 'PPO' / 'experiments' / 'graph_data' / 'reward_tests',
+        'train_pattern': 'reward_train{p}.txt',
+        'test_pattern':  'reward_test{p}.txt',
+        'default_train': ROOT_DIR / 'PPO' / 'experiments' / 'graph_data' / ENV_NAME / 'ppo' / 'seed_42.txt',
     },
-    'DQN': {
-        'dir': ROOT_DIR / 'DQN' / 'experiments' / 'graph_data' / 'reward_tests',
-        'train_pattern': 'dqn_reward_{p}_train.txt',
-        'test_pattern':  'dqn_reward_{p}_test.txt',
+    'DDQN': {
+        'dir': ROOT_DIR / 'DDQN' / 'experiments' / 'graph_data' / 'reward_tests',
+        'train_pattern': 'reward_train{p}.txt',
+        'test_pattern':  'reward_test{p}.txt',
+        'default_train': ROOT_DIR / 'DDQN' / 'experiments' / 'graph_data' / ENV_NAME / 'dqn' / 'seed_42.txt',
     },
 }
 
@@ -77,31 +83,51 @@ def extract_mean(filepath: Path) -> dict[str, float]:
 def plot_algo_rewards(algo: str, penalties=PENALTIES) -> None:
     cfg = ALGO_SOURCES[algo]
     base_dir: Path = cfg['dir']
+    default_train: Path = cfg['default_train']
     colors = plt.cm.tab10.colors
 
     # 1. Learning curves (Average Episodic Return vs. Timesteps So Far)
     train_data = {}
+    max_sweep_x = None
+
     for p in penalties:
         train_path = base_dir / cfg['train_pattern'].format(p=p)
+        is_default_fallback = False
+
         if not train_path.is_file():
-            print(f"skip train: {train_path} missing")
-            continue
+            if p == DEFAULT_PENALTY and default_train.is_file():
+                train_path = default_train
+                is_default_fallback = True
+            else:
+                print(f"skip train: {train_path} missing")
+                continue
+
         x, y = extract_ppo_data(ENV_NAME, str(train_path))
         if len(x) == 0:
             print(f"skip train: {algo} penalty={p} : no learning-curve data in {train_path}")
             continue
-        train_data[p] = (x, y)
+
+        train_data[p] = (x, y, is_default_fallback)
+        if not is_default_fallback:
+            max_sweep_x = max(x) if max_sweep_x is None else max(max_sweep_x, max(x))
 
     if train_data:
         fig_lc, ax_lc = plt.subplots(figsize=(10, 6))
-        for i, (p, (x, y)) in enumerate(train_data.items()):
+        for i, (p, (x, y, is_default_fallback)) in enumerate(train_data.items()):
+            # Trim the default seed-42 curve to match the reward sweep length
+            if is_default_fallback and max_sweep_x is not None:
+                trimmed = [(xi, yi) for xi, yi in zip(x, y) if xi <= max_sweep_x]
+                if trimmed:
+                    x, y = zip(*trimmed)
+
+            label = f'collision_reward={p} (default)' if p == DEFAULT_PENALTY else f'collision_reward={p}'
             ax_lc.plot(
                 x, y,
                 color=colors[i % len(colors)],
                 marker='o', markersize=4, linewidth=1.8, alpha=0.85,
-                label=f'collision_reward={p}',
+                label=label,
             )
-        ax_lc.set_title(f'{algo} Reward Sweep — Learning Curves ({ENV_NAME})')
+        ax_lc.set_title(f'{algo} Reward Sweep; Learning Curves ({ENV_NAME})')
         ax_lc.set_xlabel('Timesteps So Far')
         ax_lc.set_ylabel('Average Episodic Return')
         ax_lc.grid(True, alpha=0.3)
@@ -147,7 +173,7 @@ def plot_algo_rewards(algo: str, penalties=PENALTIES) -> None:
             ax.set_xlabel('Collision Penalty')
             ax.grid(axis='y', alpha=0.3)
 
-        fig_ev.suptitle(f'{algo} Reward Sweep — Test Evaluation ({ENV_NAME})', fontsize=14)
+        fig_ev.suptitle(f'{algo} Reward Sweep; Test Evaluation ({ENV_NAME})', fontsize=14)
         plt.tight_layout()
     else:
         print(f"No test evaluation logs found for {algo} in {base_dir}")
@@ -158,19 +184,19 @@ def plot_algo_rewards(algo: str, penalties=PENALTIES) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description='Plot reward sweep learning curves and test metrics for PPO and/or DQN.'
+        description='Plot reward sweep learning curves and test metrics for PPO and/or DDQN.'
     )
     parser.add_argument('--ppo', action='store_true', help='Plot PPO reward sweep')
-    parser.add_argument('--dqn', action='store_true', help='Plot DQN reward sweep')
+    parser.add_argument('--ddqn', action='store_true', help='Plot DDQN reward sweep')
     args = parser.parse_args()
 
     selected = []
     if args.ppo:
         selected.append('PPO')
-    if args.dqn:
-        selected.append('DQN')
+    if args.ddqn:
+        selected.append('DDQN')
     if not selected:
-        parser.error('Pass at least one flag: --ppo and/or --dqn')
+        parser.error('Pass at least one flag: --ppo and/or --ddqn')
 
     for algo in selected:
         plot_algo_rewards(algo)

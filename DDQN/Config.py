@@ -20,7 +20,6 @@ FINETUNE_TRIALS = 100 # valid only if FINETUNE is True
 
 # Total training episodes
 TOTAL_EPISODES = 3000     
-MAX_TIMESTEPS = 100000     
 
 # Set the following hyperparameters if FINETUNE is False
 GAMMA = 0.99

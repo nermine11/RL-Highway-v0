@@ -1,9 +1,10 @@
 """
-    graph_per_seed.py :plot per-seed learning curves for PPO or DQN on highway-v0.
+    graph_per_seed.py : plot per-seed learning curves for PPO or DDQN on highway-v0.
 
     Usage:
-        uv run graph_per_seed.py --ppo    # per-seed PPO curves
-        uv run graph_per_seed.py --dqn    # per-seed DQN curves
+        uv run graph_per_seed.py --ppo          # all PPO seeds + mean
+        uv run graph_per_seed.py --ddqn         # all DDQN seeds + mean
+        uv run graph_per_seed.py --ddqn --42    # only seed 42
 """
 import argparse
 import os
@@ -20,10 +21,11 @@ def seed_label(filename: str) -> str:
     return os.path.basename(filename).replace('seed_', '').replace('.txt', '')
 
 
-def plot_seeds(variant: str) -> None:
+def plot_seeds(variant: str, selected_seed: str) -> None:
     """
-    Plot per-seed learning curves for the given variant ('ppo' or 'dqn').
-    Each seed → distinct color from tab10; mean = thick black dashed.
+    Plot per-seed learning curves for the given variant ('ppo' or 'ddqn').
+    If selected_seed is provided, plot only that seed.
+    Otherwise, plot each seed with a distinct color + thick black dashed mean.
     """
     paths = get_file_locations()
     files = paths[ENV_NAME][variant]
@@ -31,7 +33,14 @@ def plot_seeds(variant: str) -> None:
     if not files:
         raise FileNotFoundError(f"No files found for variant '{variant}'")
 
-    title = {'ppo': 'PPO', 'dqn': 'DQN'}[variant]
+    if selected_seed is not None:
+        files = [f for f in files if seed_label(f) == selected_seed]
+        if not files:
+            raise FileNotFoundError(
+                f"No log file found for variant '{variant}' and seed '{selected_seed}'"
+            )
+
+    title = {'ppo': 'PPO', 'ddqn': 'DDQN'}[variant]
 
     fig, ax = plt.subplots(figsize=(10, 6))
     colors = plt.get_cmap('tab10').colors
@@ -48,8 +57,8 @@ def plot_seeds(variant: str) -> None:
         all_y.append(y)
         all_x.append(x)
 
-    # Mean curve in black dashed
-    if all_y:
+    # Mean curve in black dashed (only when plotting multiple seeds)
+    if len(all_y) > 1:
         min_len = min(len(y) for y in all_y)
         Y = np.array([y[:min_len] for y in all_y])
         X = np.array([x[:min_len] for x in all_x])
@@ -58,7 +67,11 @@ def plot_seeds(variant: str) -> None:
         ax.plot(x_mean, y_mean, color='black', linewidth=2.5,
                 linestyle='--', label='mean')
 
-    ax.set_title(f'highway-v0 {title} : per-seed learning curves')
+    if selected_seed is not None:
+        ax.set_title(f'highway-v0 {title} : seed {selected_seed} learning curve')
+    else:
+        ax.set_title(f'highway-v0 {title} : per-seed learning curves')
+
     ax.set_xlabel('Timesteps So Far')
     ax.set_ylabel('Average Episodic Return')
     ax.grid(True, alpha=0.3)
@@ -74,11 +87,21 @@ def main() -> None:
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument('--ppo', dest='variant', action='store_const',
                        const='ppo', help='Plot PPO per-seed curves')
-    group.add_argument('--dqn', dest='variant', action='store_const',
-                       const='dqn', help='Plot DDQN per-seed curves')
-    args = parser.parse_args()
+    group.add_argument('--ddqn', dest='variant', action='store_const',
+                       const='ddqn', help='Plot DDQN per-seed curves')
 
-    plot_seeds(args.variant)
+    args, unknown = parser.parse_known_args()
+
+    selected_seed = None
+    for arg in unknown:
+        if arg.startswith('--') and arg[2:].isdigit():
+            if selected_seed is not None:
+                parser.error('Please specify at most one seed flag (e.g. --42).')
+            selected_seed = arg[2:]
+        else:
+            parser.error(f'Unrecognized argument: {arg}')
+
+    plot_seeds(args.variant, selected_seed)
 
 
 if __name__ == '__main__':

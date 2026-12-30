@@ -1,5 +1,5 @@
 """
-    extract.py; locate and parse learning-curve log files for PPO and DQN.
+    extract.py; locate and parse learning-curve log files for PPO and DDQN.
     used by the other graph codes
 """
 import os
@@ -12,41 +12,42 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from common_config import ENV_NAME
 
+
 def get_file_locations() -> dict:
     """
-    Locate graph_data for PPO (ppo/) and DQN (DQN/)
+    Locate graph_data for PPO (PPO/) and DDQN (DDQN/)
 
     Returns:
         dict like {'highway-v0': {
             'seeds': path/to/seeds.txt,
             'ppo':   [seed_X.txt, …],
-            'dqn':   [seed_X.txt, …],
+            'ddqn':  [seed_X.txt, …],
         }}
     """
     script_dir = os.path.dirname(os.path.abspath(__file__))  # …/evaluation
 
-    ppo_data = os.path.abspath(os.path.join(script_dir, '..', 'ppo', 'experiments', 'graph_data', ENV_NAME))
-    dqn_data = os.path.abspath(os.path.join(script_dir, '..', 'DQN', 'experiments', 'graph_data', ENV_NAME))
+    ppo_data = os.path.abspath(os.path.join(script_dir, '..', 'PPO', 'experiments', 'graph_data', ENV_NAME))
+    ddqn_data = os.path.abspath(os.path.join(script_dir, '..', 'DDQN', 'experiments', 'graph_data', ENV_NAME))
     print(f"PPO data path: {ppo_data}")
-    print(f"DQN data path: {dqn_data}")
+    print(f"DDQN data path: {ddqn_data}")
 
     env_data = {
         'seeds': os.path.join(ppo_data, 'seeds.txt'),
         'ppo':   [],
-        'dqn':   [],
+        'ddqn':  [],
     }
 
-    # PPO logs : ppo/experiments/graph_data/<ENV_NAME>/ppo/seed_*.txt
+    # PPO logs : PPO/experiments/graph_data/<ENV_NAME>/ppo/seed_*.txt
     d = os.path.join(ppo_data, 'ppo')
     if os.path.isdir(d):
         env_data['ppo'] = sorted(
             os.path.join(d, f) for f in os.listdir(d) if f.endswith('.txt')
         )
 
-    # DQN logs : DQN/experiments/graph_data/<ENV_NAME>/dqn/seed_*.txt
-    d = os.path.join(dqn_data, 'dqn')
+    # DDQN logs : DDQN/experiments/graph_data/<ENV_NAME>/dqn/seed_*.txt
+    d = os.path.join(ddqn_data, 'dqn')
     if os.path.isdir(d):
-        env_data['dqn'] = sorted(
+        env_data['ddqn'] = sorted(
             os.path.join(d, f) for f in os.listdir(d) if f.endswith('.txt')
         )
 
@@ -56,7 +57,7 @@ def get_file_locations() -> dict:
 def extract_ppo_data(env: str, filename: str) -> tuple[list[int], list[float]]:
     """
     Extract (timesteps so far, average episodic return) pairs from a log file.
-    Works for both PPO and DQN : same `_log_summary()` format.
+    Works for both PPO and DDQN : same `_log_summary()` format.
     """
     x, y = [], []
     with open(filename, 'r') as f:
@@ -107,7 +108,7 @@ def clip_data(x_s, y_s):
 
 
 def extract_data(paths):
-    """Yield processed data dict for the (single) environment — PPO and DQN."""
+    """Yield processed data dict for the (single) environment — PPO and DDQN."""
     for env in paths:
         seeds = []
         with open(paths[env]['seeds'], 'r') as f:
@@ -122,13 +123,13 @@ def extract_data(paths):
                 'x_mean': [], 'x_low': [], 'x_high': [],
                 'y_mean': [], 'y_low': [], 'y_high': []
             },
-            'dqn': {
+            'ddqn': {
                 'x_mean': [], 'x_low': [], 'x_high': [],
                 'y_mean': [], 'y_low': [], 'y_high': []
             },
         }
 
-        for variant in ('ppo', 'dqn'):
+        for variant in ('ppo', 'ddqn'):
             x_s, y_s = [], []
             for filename in paths[env][variant]:
                 x, y = extract_ppo_data(env, filename)
@@ -136,7 +137,7 @@ def extract_data(paths):
                     x_s.append(x)
                     y_s.append(y)
 
-            if not x_s:                      # variant has no data yet — skip
+            if not x_s:                      # variant has no data yet,skip
                 continue
 
             x_s, y_s = clip_data(x_s, y_s)
