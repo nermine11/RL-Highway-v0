@@ -1,11 +1,11 @@
-Testing /Users/narmin/studies/Year-3/RL/highway/DDQN/models/reward_tests/reward_-5.pth
+Testing /Users/narmin/studies/Year-3/RL/highway/DDQN/models/reward_tests/reward_-20.pth
 
 -------------------- Episode #0 --------------------
-Action:           0
+Action:           4
 Episodic Length:  40
-Episodic Return:  30.91
-Mean Speed:       22.78 m/s
-Progress:         910.7 m
+Episodic Return:  29.14
+Mean Speed:       20.03 m/s
+Progress:         802.7 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -14,20 +14,20 @@ Crashed:          False
 -------------------- Episode #1 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  35.31
-Mean Speed:       26.28 m/s
-Progress:         1051.5 m
+Episodic Return:  29.29
+Mean Speed:       20.03 m/s
+Progress:         802.7 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #2 --------------------
-Action:           1
+Action:           2
 Episodic Length:  40
-Episodic Return:  33.95
-Mean Speed:       25.03 m/s
-Progress:         1001.8 m
+Episodic Return:  29.41
+Mean Speed:       20.53 m/s
+Progress:         822.7 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -36,9 +36,9 @@ Crashed:          False
 -------------------- Episode #3 --------------------
 Action:           2
 Episodic Length:  40
-Episodic Return:  35.10
-Mean Speed:       26.28 m/s
-Progress:         1050.7 m
+Episodic Return:  30.54
+Mean Speed:       21.15 m/s
+Progress:         847.8 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -47,20 +47,20 @@ Crashed:          False
 -------------------- Episode #4 --------------------
 Action:           2
 Episodic Length:  40
-Episodic Return:  35.71
-Mean Speed:       27.35 m/s
-Progress:         1088.0 m
+Episodic Return:  31.49
+Mean Speed:       22.03 m/s
+Progress:         883.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #5 --------------------
-Action:           3
+Action:           4
 Episodic Length:  40
-Episodic Return:  33.59
-Mean Speed:       25.60 m/s
-Progress:         1020.4 m
+Episodic Return:  29.14
+Mean Speed:       20.03 m/s
+Progress:         801.9 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -69,42 +69,42 @@ Crashed:          False
 -------------------- Episode #6 --------------------
 Action:           2
 Episodic Length:  40
-Episodic Return:  35.17
-Mean Speed:       26.62 m/s
-Progress:         1062.4 m
+Episodic Return:  30.09
+Mean Speed:       20.78 m/s
+Progress:         832.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #7 --------------------
-Action:           3
+Action:           4
 Episodic Length:  40
-Episodic Return:  32.35
-Mean Speed:       24.48 m/s
-Progress:         976.1 m
+Episodic Return:  28.65
+Mean Speed:       20.15 m/s
+Progress:         806.7 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #8 --------------------
-Action:           4
+Action:           2
 Episodic Length:  40
-Episodic Return:  30.45
-Mean Speed:       23.15 m/s
-Progress:         927.4 m
+Episodic Return:  31.60
+Mean Speed:       23.28 m/s
+Progress:         929.4 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #9 --------------------
-Action:           1
+Action:           4
 Episodic Length:  40
-Episodic Return:  33.57
-Mean Speed:       25.78 m/s
-Progress:         1031.3 m
+Episodic Return:  30.23
+Mean Speed:       21.03 m/s
+Progress:         842.2 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -113,86 +113,86 @@ Crashed:          False
 -------------------- Episode #10 --------------------
 Action:           2
 Episodic Length:  40
-Episodic Return:  30.64
-Mean Speed:       21.90 m/s
-Progress:         876.1 m
+Episodic Return:  29.36
+Mean Speed:       20.03 m/s
+Progress:         803.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #11 --------------------
-Action:           2
+Action:           4
 Episodic Length:  40
-Episodic Return:  30.38
-Mean Speed:       21.28 m/s
-Progress:         852.4 m
+Episodic Return:  29.25
+Mean Speed:       20.03 m/s
+Progress:         802.2 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #12 --------------------
-Action:           1
+Action:           4
 Episodic Length:  40
-Episodic Return:  31.63
-Mean Speed:       23.60 m/s
-Progress:         938.4 m
+Episodic Return:  28.94
+Mean Speed:       20.03 m/s
+Progress:         799.6 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #13 --------------------
-Action:           4
+Action:           2
 Episodic Length:  40
-Episodic Return:  31.71
-Mean Speed:       23.28 m/s
-Progress:         930.3 m
+Episodic Return:  29.36
+Mean Speed:       20.03 m/s
+Progress:         803.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #14 --------------------
-Action:           4
+Action:           2
 Episodic Length:  40
-Episodic Return:  28.94
-Mean Speed:       20.78 m/s
-Progress:         831.9 m
+Episodic Return:  31.38
+Mean Speed:       22.03 m/s
+Progress:         881.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #15 --------------------
-Action:           2
+Action:           4
 Episodic Length:  40
-Episodic Return:  28.62
-Mean Speed:       21.65 m/s
-Progress:         866.7 m
+Episodic Return:  29.29
+Mean Speed:       20.03 m/s
+Progress:         802.2 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #16 --------------------
-Action:           4
+Action:           1
 Episodic Length:  40
-Episodic Return:  33.04
-Mean Speed:       24.40 m/s
-Progress:         976.8 m
+Episodic Return:  27.36
+Mean Speed:       20.65 m/s
+Progress:         828.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #17 --------------------
-Action:           1
+Action:           2
 Episodic Length:  40
-Episodic Return:  31.40
-Mean Speed:       22.40 m/s
-Progress:         896.7 m
+Episodic Return:  29.69
+Mean Speed:       21.40 m/s
+Progress:         856.9 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -201,20 +201,20 @@ Crashed:          False
 -------------------- Episode #18 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  36.67
-Mean Speed:       28.37 m/s
-Progress:         1132.2 m
+Episodic Return:  30.29
+Mean Speed:       20.90 m/s
+Progress:         838.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #19 --------------------
-Action:           0
+Action:           4
 Episodic Length:  40
-Episodic Return:  32.04
-Mean Speed:       22.75 m/s
-Progress:         908.7 m
+Episodic Return:  29.36
+Mean Speed:       20.03 m/s
+Progress:         803.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -223,20 +223,20 @@ Crashed:          False
 -------------------- Episode #20 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  31.56
-Mean Speed:       23.15 m/s
-Progress:         926.5 m
+Episodic Return:  28.58
+Mean Speed:       20.15 m/s
+Progress:         801.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #21 --------------------
-Action:           0
+Action:           2
 Episodic Length:  40
-Episodic Return:  33.92
-Mean Speed:       24.47 m/s
-Progress:         975.5 m
+Episodic Return:  32.09
+Mean Speed:       22.90 m/s
+Progress:         917.4 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -245,9 +245,9 @@ Crashed:          False
 -------------------- Episode #22 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  33.78
-Mean Speed:       25.87 m/s
-Progress:         1031.8 m
+Episodic Return:  29.10
+Mean Speed:       20.90 m/s
+Progress:         832.4 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -255,109 +255,109 @@ Crashed:          False
 
 -------------------- Episode #23 --------------------
 Action:           2
-Episodic Length:  2
-Episodic Return:  1.00
-Mean Speed:       25.87 m/s
-Progress:         56.0 m
-Completed:        False
-Crashed:          True
+Episodic Length:  40
+Episodic Return:  29.85
+Mean Speed:       21.15 m/s
+Progress:         846.5 m
+Completed:        True
+Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #24 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  32.26
-Mean Speed:       24.65 m/s
-Progress:         986.4 m
+Episodic Return:  29.07
+Mean Speed:       20.40 m/s
+Progress:         813.4 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #25 --------------------
-Action:           3
+Action:           4
 Episodic Length:  40
-Episodic Return:  33.43
-Mean Speed:       25.23 m/s
-Progress:         1005.7 m
+Episodic Return:  29.76
+Mean Speed:       20.40 m/s
+Progress:         818.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #26 --------------------
-Action:           3
+Action:           2
 Episodic Length:  40
-Episodic Return:  33.76
-Mean Speed:       25.75 m/s
-Progress:         1029.5 m
+Episodic Return:  29.67
+Mean Speed:       20.78 m/s
+Progress:         829.2 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #27 --------------------
-Action:           4
+Action:           2
 Episodic Length:  40
-Episodic Return:  31.23
-Mean Speed:       21.78 m/s
-Progress:         873.0 m
+Episodic Return:  31.44
+Mean Speed:       21.97 m/s
+Progress:         877.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #28 --------------------
-Action:           2
+Action:           4
 Episodic Length:  40
-Episodic Return:  33.62
-Mean Speed:       24.53 m/s
-Progress:         980.5 m
+Episodic Return:  32.95
+Mean Speed:       23.53 m/s
+Progress:         941.4 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #29 --------------------
-Action:           3
+Action:           0
 Episodic Length:  40
-Episodic Return:  33.13
-Mean Speed:       25.10 m/s
-Progress:         999.9 m
+Episodic Return:  30.09
+Mean Speed:       22.65 m/s
+Progress:         903.3 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #30 --------------------
-Action:           3
+Action:           4
 Episodic Length:  40
-Episodic Return:  34.61
-Mean Speed:       26.23 m/s
-Progress:         1046.2 m
+Episodic Return:  28.69
+Mean Speed:       20.15 m/s
+Progress:         805.5 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #31 --------------------
-Action:           0
+Action:           2
 Episodic Length:  40
-Episodic Return:  34.00
-Mean Speed:       25.90 m/s
-Progress:         1035.3 m
+Episodic Return:  30.49
+Mean Speed:       22.65 m/s
+Progress:         902.9 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #32 --------------------
-Action:           4
+Action:           2
 Episodic Length:  40
-Episodic Return:  32.06
-Mean Speed:       24.15 m/s
-Progress:         963.8 m
+Episodic Return:  29.45
+Mean Speed:       21.90 m/s
+Progress:         875.2 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -366,20 +366,20 @@ Crashed:          False
 -------------------- Episode #33 --------------------
 Action:           2
 Episodic Length:  40
-Episodic Return:  31.84
-Mean Speed:       24.03 m/s
-Progress:         961.2 m
+Episodic Return:  30.14
+Mean Speed:       20.78 m/s
+Progress:         832.4 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #34 --------------------
-Action:           0
+Action:           2
 Episodic Length:  40
-Episodic Return:  35.52
-Mean Speed:       26.87 m/s
-Progress:         1072.3 m
+Episodic Return:  29.58
+Mean Speed:       20.53 m/s
+Progress:         820.5 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -388,9 +388,9 @@ Crashed:          False
 -------------------- Episode #35 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  32.23
-Mean Speed:       24.53 m/s
-Progress:         978.5 m
+Episodic Return:  29.76
+Mean Speed:       20.40 m/s
+Progress:         818.0 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -399,53 +399,53 @@ Crashed:          False
 -------------------- Episode #36 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  35.74
-Mean Speed:       27.15 m/s
-Progress:         1084.9 m
+Episodic Return:  32.93
+Mean Speed:       23.53 m/s
+Progress:         942.1 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #37 --------------------
-Action:           3
+Action:           4
 Episodic Length:  40
-Episodic Return:  37.05
-Mean Speed:       28.10 m/s
-Progress:         1119.1 m
+Episodic Return:  29.54
+Mean Speed:       20.28 m/s
+Progress:         812.4 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #38 --------------------
-Action:           0
+Action:           4
 Episodic Length:  40
-Episodic Return:  31.51
-Mean Speed:       22.28 m/s
-Progress:         891.4 m
+Episodic Return:  28.96
+Mean Speed:       20.53 m/s
+Progress:         821.9 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #39 --------------------
-Action:           4
+Action:           2
 Episodic Length:  40
-Episodic Return:  30.55
-Mean Speed:       22.78 m/s
-Progress:         907.9 m
+Episodic Return:  30.51
+Mean Speed:       21.40 m/s
+Progress:         852.4 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #40 --------------------
-Action:           4
+Action:           2
 Episodic Length:  40
-Episodic Return:  35.21
-Mean Speed:       26.90 m/s
-Progress:         1075.3 m
+Episodic Return:  32.67
+Mean Speed:       23.53 m/s
+Progress:         942.5 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -454,9 +454,9 @@ Crashed:          False
 -------------------- Episode #41 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  32.17
-Mean Speed:       24.03 m/s
-Progress:         961.1 m
+Episodic Return:  30.14
+Mean Speed:       20.90 m/s
+Progress:         837.7 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -465,9 +465,9 @@ Crashed:          False
 -------------------- Episode #42 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  35.06
-Mean Speed:       25.65 m/s
-Progress:         1026.7 m
+Episodic Return:  31.63
+Mean Speed:       22.15 m/s
+Progress:         887.7 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -476,9 +476,9 @@ Crashed:          False
 -------------------- Episode #43 --------------------
 Action:           4
 Episodic Length:  40
-Episodic Return:  30.22
-Mean Speed:       21.78 m/s
-Progress:         870.9 m
+Episodic Return:  29.58
+Mean Speed:       20.28 m/s
+Progress:         812.3 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
@@ -487,76 +487,76 @@ Crashed:          False
 -------------------- Episode #44 --------------------
 Action:           2
 Episodic Length:  40
-Episodic Return:  34.46
-Mean Speed:       25.90 m/s
-Progress:         1036.4 m
+Episodic Return:  29.27
+Mean Speed:       20.15 m/s
+Progress:         807.3 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #45 --------------------
-Action:           3
+Action:           4
 Episodic Length:  40
-Episodic Return:  36.38
-Mean Speed:       27.47 m/s
-Progress:         1094.5 m
+Episodic Return:  28.45
+Mean Speed:       20.03 m/s
+Progress:         802.3 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #46 --------------------
-Action:           3
+Action:           4
 Episodic Length:  40
-Episodic Return:  35.88
-Mean Speed:       26.72 m/s
-Progress:         1065.6 m
+Episodic Return:  32.11
+Mean Speed:       23.15 m/s
+Progress:         927.1 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #47 --------------------
-Action:           4
+Action:           3
 Episodic Length:  40
-Episodic Return:  30.54
-Mean Speed:       22.40 m/s
-Progress:         896.2 m
+Episodic Return:  30.24
+Mean Speed:       21.48 m/s
+Progress:         854.2 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #48 --------------------
-Action:           3
+Action:           4
 Episodic Length:  40
-Episodic Return:  33.37
-Mean Speed:       25.50 m/s
-Progress:         1017.5 m
+Episodic Return:  32.98
+Mean Speed:       23.53 m/s
+Progress:         940.9 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 -------------------- Episode #49 --------------------
-Action:           3
+Action:           4
 Episodic Length:  40
-Episodic Return:  35.71
-Mean Speed:       27.60 m/s
-Progress:         1099.4 m
+Episodic Return:  31.65
+Mean Speed:       23.53 m/s
+Progress:         941.7 m
 Completed:        True
 Crashed:          False
 ------------------------------------------------------
 
 
 ==================== MEAN SUMMARY ====================
-Mean Speed:       24.72 m/s
-Mean Progress:    968.0 m
-Percent Completed:98.00 %
-Collision Rate:   2.00 %
-Mean Return:      32.46
-Mean Length:      39.24
+Mean Speed:       21.20 m/s
+Mean Progress:    848.1 m
+Percent Completed:100.00 %
+Collision Rate:   0.00 %
+Mean Return:      30.10
+Mean Length:      40.00
 n_episodes:       50
 ======================================================
 
