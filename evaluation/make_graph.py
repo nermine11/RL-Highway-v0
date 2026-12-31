@@ -1,61 +1,105 @@
 """
-    evaluation/make_graph.py: plot PPO vs DDQN vs Random baseline learning curves
+    evaluation/make_graph.py: plot PPO vs DDQN (and optionally Random baseline) learning curves
+
+Usage:
+    # PPO vs DDQN only
+    uv run python make_graph.py
+
+    # PPO vs DDQN vs Random baseline (curve over timesteps from saved logs)
+    uv run python make_graph.py --test random
 """
+import argparse
+import re
 import sys
 from pathlib import Path
-from typing import Optional
 
-import gymnasium as gym
-import highway_env
 import matplotlib.pyplot as plt
 import numpy as np
-from gymnasium.wrappers import FlattenObservation
 
 SCRIPT_DIR = Path(__file__).resolve().parent   # …/highway/evaluation
 ROOT_DIR   = SCRIPT_DIR.parent                 # …/highway
+RANDOM_DIR = ROOT_DIR / 'random_policy' / 'random_policy'
+
 sys.path.insert(0, str(ROOT_DIR))
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from extract import get_file_locations, extract_data
 
-gym.register_envs(highway_env)
+
+def _parse_random_log(log_path: Path) -> tuple[np.ndarray, np.ndarray]:
+    """Parse (timesteps, returns) pairs from multi-line iteration log blocks."""
+    xs, ys = [], []
+    current_ret = None
+
+    ret_pat = re.compile(r'Average Episodic Return:\s*([-+]?\d+(?:\.\d+)?)', re.IGNORECASE)
+    ts_pat = re.compile(r'Timesteps So Far:\s*(\d+(?:\.\d+)?)', re.IGNORECASE)
+
+    for line in log_path.read_text(encoding='utf-8').splitlines():
+        rm = ret_pat.search(line)
+        if rm:
+            current_ret = float(rm.group(1))
+            continue
+
+        tm = ts_pat.search(line)
+        if tm and current_ret is not None:
+            xs.append(float(tm.group(1)))
+            ys.append(current_ret)
+            current_ret = None
+
+    return np.array(xs, dtype=float), np.array(ys, dtype=float)
 
 
-def eval_random(env_name: str = 'highway-v0', n_episodes: int = 50, seed: int = 12345) -> float:
-    """Evaluate a uniform random policy and return its mean episodic return."""
-    env = FlattenObservation(gym.make(env_name, render_mode=None))
-    returns = []
+def load_random_curve(env_name: str, seeds) -> dict:
+    """Load per-seed (timesteps, returns) curves and aggregate across seeds."""
+    seed_curves = []
 
-    for i in range(n_episodes):
-        obs, _ = env.reset(seed=seed + i)
-        done = False
-        ep_return = 0.0
+    for seed in seeds:
+        log_path = RANDOM_DIR / f"{env_name}-random-{seed}.txt"
+        if not log_path.exists():
+            print(f"[warn] Missing random log: {log_path}")
+            continue
 
-        while not done:
-            action = env.action_space.sample()
-            obs, reward, terminated, truncated, _ = env.step(action)
-            ep_return += float(reward)
-            done = terminated or truncated
+        x, y = _parse_random_log(log_path)
+        if len(x) == 0:
+            print(f"[warn] No (timestep, return) pairs parsed from: {log_path}")
+            continue
 
-        returns.append(ep_return)
+        order = np.argsort(x)
+        seed_curves.append((x[order], y[order]))
 
-    env.close()
-    mean_return = float(np.mean(returns))
-    std_return = float(np.std(returns))
-    print(f"Random policy ({n_episodes} episodes): mean return = {mean_return:.2f} ± {std_return:.2f}")
-    return mean_return
+    if not seed_curves:
+        raise FileNotFoundError(
+            f"No random policy curves could be loaded from {RANDOM_DIR} for seeds {seeds}."
+        )
+
+    # Align curves on a common timestep grid so different seed lengths still average cleanly
+    x_min = max(c[0][0] for c in seed_curves)
+    x_max = min(c[0][-1] for c in seed_curves)
+    common_x = seed_curves[0][0]
+    common_x = common_x[(common_x >= x_min) & (common_x <= x_max)]
+
+    if len(common_x) == 0:
+        common_x = np.linspace(x_min, x_max, 50)
+
+    ys_interp = np.array([np.interp(common_x, x, y) for x, y in seed_curves])
+    y_mean = np.mean(ys_interp, axis=0)
+    y_std = np.std(ys_interp, axis=0)
+
+    return {
+        'x_mean': common_x,
+        'y_mean': y_mean,
+        'y_low': y_mean - y_std,
+        'y_high': y_mean + y_std,
+    }
 
 
-def graph_data(paths, random_baseline: Optional[float] = None, n_random_episodes: int = 50) -> None:
+def graph_data(paths, include_random: bool = False) -> None:
     for data in extract_data(paths):
         env   = data['env']
         seeds = data['seeds']
         ppo   = data['ppo']
         # Supports either 'ddqn' or 'dqn' key from extract.py
         ddqn  = data.get('ddqn') or data.get('dqn')
-
-        if random_baseline is None:
-            random_baseline = eval_random(env_name=env, n_episodes=n_random_episodes)
 
         plt.figure(figsize=(10, 6))
 
@@ -71,11 +115,18 @@ def graph_data(paths, random_baseline: Optional[float] = None, n_random_episodes
             plt.fill_between(ddqn['x_mean'], ddqn['y_low'], ddqn['y_high'],
                              color='r', alpha=0.3)
 
-        # Random baseline: dashed gray horizontal line
-        plt.axhline(random_baseline, color='gray', linestyle='--', linewidth=1.8,
-                    label=f'Random ({random_baseline:.2f})')
+        # Random baseline: plotted as a curve over timesteps
+        if include_random:
+            rand = load_random_curve(env_name=env, seeds=seeds)
+            plt.plot(rand['x_mean'], rand['y_mean'], '^--', color='gray',
+                     alpha=0.85, label='Random')
+            plt.fill_between(rand['x_mean'], rand['y_low'], rand['y_high'],
+                             color='gray', alpha=0.25)
+            title = f'{env}: PPO vs DDQN vs Random on seeds {seeds}'
+        else:
+            title = f'{env}: PPO vs DDQN on seeds {seeds}'
 
-        plt.title(f'{env}: PPO vs DDQN vs Random on seeds {seeds}')
+        plt.title(title)
         plt.xlabel('Total Timesteps So Far')
         plt.ylabel('Average Episodic Return')
         plt.legend()
@@ -85,9 +136,19 @@ def graph_data(paths, random_baseline: Optional[float] = None, n_random_episodes
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(
+        description='Plot PPO vs DDQN (and optionally Random baseline) learning curves.'
+    )
+    parser.add_argument(
+        '--test',
+        choices=['random'],
+        default=None,
+        help='Pass "--test random" to load and plot the random baseline curve from saved logs.',
+    )
+    args = parser.parse_args()
+
     paths = get_file_locations()
-    # To skip re-running the random policy each time, pass random_baseline=<value>
-    graph_data(paths)
+    graph_data(paths, include_random=(args.test == 'random'))
 
 
 if __name__ == '__main__':
