@@ -25,7 +25,6 @@ GAMMA: float = 0.95
 N_UPDATES_PER_ITERATION: int = 5
 LR: float = 0.005
 CLIP: float = 0.2
-SAVE_FREQ: int = 10
 MAX_GRAD_NORM: float = 0.5
 ENT_COEF: float = 0.0
 NUM_MINIBATCHES: int = 10

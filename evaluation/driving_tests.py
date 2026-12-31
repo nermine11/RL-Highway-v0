@@ -3,13 +3,13 @@ Plot test evaluation metrics (MEAN SUMMARY) for DDQN and/or PPO (collision_rewar
 
 Usage:
     # DDQN only
-    uv run python evaluation/compare_driving_tests.py --ddqn
+    uv run python driving_tests.py --ddqn
 
     # PPO only
-    uv run python evaluation/compare_driving_tests.py --ppo
+    uv run python driving_tests.py --ppo
 
     # Both side by side
-    uv run python evaluation/compare_driving_tests.py --ddqn --ppo
+    uv run python driving_tests.py --ddqn --ppo
 """
 
 from __future__ import annotations
@@ -35,6 +35,17 @@ METRICS = [
     'Percent Completed',
     'Collision Rate',
 ]
+
+# Optional minimum y-axis upper bounds so small values (e.g. 2% collision rate)
+# don't fill the entire chart.
+MIN_Y_MAX = {
+    'Mean Return': 35,
+    'Mean Length': 50,
+    'Mean Speed': 30,
+    'Mean Progress': 1000,
+    'Percent Completed': 110,
+    'Collision Rate': 15,
+}
 
 SOURCES = {
     'DDQN': ROOT_DIR / 'DDQN' / 'experiments' / 'graph_data' / 'driving_tests' / 'driving_tests-1.txt',
@@ -105,6 +116,12 @@ def plot_driving_tests(selected: list[str]) -> None:
         ax.set_xticks(x)
         ax.set_xticklabels(algos)
         ax.grid(axis='y', alpha=0.3)
+
+        # Give headroom above the tallest bar (and use a sensible floor)
+        valid_y = [v for v in y if not np.isnan(v)]
+        if valid_y:
+            top = max(max(valid_y) * 1.25, MIN_Y_MAX.get(metric, 0))
+            ax.set_ylim(0, top)
 
     title_label = ' vs '.join(algos)
     fig.suptitle(f'{title_label}; driving Evaluation ({ENV_NAME})', fontsize=14)

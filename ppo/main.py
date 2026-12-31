@@ -102,7 +102,6 @@ def main(args):
 		'n_updates_per_iteration':   Config.N_UPDATES_PER_ITERATION,
 		'lr':                        Config.LR,
 		'clip':						 args.clip if args.clip is not None else Config.CLIP,		
-		'save_freq':                 Config.SAVE_FREQ,
 		'seed':                      args.seed,
 		'render':                    Config.RENDER,
 		'render_every_i':            Config.RENDER_EVERY_I,

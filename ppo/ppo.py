@@ -15,12 +15,13 @@ For DQN:
 to minimize the squared error between the target and the prediction (td error)
 we update the weights using stochastic gradient descnet to move the prediction closer tho the target
 
+For PPO:
 - Critic updates action value function parameters w
 - Actor updates policy parameters O in direction suggested by critic, essentially the parametrized policy 𝜋𝜃(a|s) that we want to 
 optimize, its goal is to learn the parameters O that maximized expected return.
 It takes the current state s as input and outputs a probability distribution over actions or the parameters of a distribution
 
-AT step 6, that is the loss function, and we compute its gradient with respect to eacch weight
+At step 6, that is the loss function, and we compute its gradient with respect to eacch weight
 
 """
 
@@ -72,7 +73,6 @@ class PPO:
 		self.render						:bool  = False           # If we should render during rollout
 		self.render_every_i 			:int   = 10             # Only render every n iterations
 		self.seed                              = None  			# Sets the seed of our program, used for reproducibility of results
-		self.save_freq                  :int   = 1             # How often we save in number of iterations
 
 		# Change any default values to custom values for specified hyperparameters
 		for param, val in hyperparameters.items():
@@ -230,7 +230,7 @@ class PPO:
 
 	def get_action(self, obs) -> tuple[np.ndarray, torch.Tensor]:
 		"""
-		Get an action and log probability of that action using Multivariate Normal Distribution
+		Get an action and log probability of that action
         Parameters:
             self
 		Returns

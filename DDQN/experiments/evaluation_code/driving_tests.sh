@@ -1,8 +1,8 @@
 #!/bin/bash
 # Usage:
-#   ./test_dqn.sh              # default (-1)
-#   ./test_dqn.sh --reward -1  # collision_reward=-1
-#   ./test_dqn.sh --reward -5  # collision_reward=-5
+#   ./driving_tests.sh              # default (-1)
+#   ./driving_tests.sh   --reward -1  # collision_reward=-1
+#   ./driving_tests.sh   --reward -5  # collision_reward=-5
 
 set -euo pipefail
 
