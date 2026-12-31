@@ -1,10 +1,21 @@
 """
-    Compare PPO clip values : one curve per clip value for a single seed 42.
+    Compare PPO clip values: one curve per clip value for a single seed 42.
     Usage: uv run clip_graph.py
 """
 
-import os
+import sys
+from pathlib import Path
 import matplotlib.pyplot as plt
+
+SCRIPT_DIR = Path(__file__).resolve().parent          # …/PPO/experiments/evaluation_code
+EXPERIMENTS_DIR = SCRIPT_DIR.parent                   # …/PPO/experiments
+PPO_DIR = EXPERIMENTS_DIR.parent                      # …/PPO
+ROOT_DIR = PPO_DIR.parent                             # …/highway
+
+sys.path.insert(0, str(PPO_DIR))
+sys.path.insert(0, str(ROOT_DIR))
+sys.path.insert(0, str(ROOT_DIR / 'evaluation'))
+
 import Config
 from common_config import ENV_NAME
 from extract import extract_ppo_data
@@ -24,7 +35,7 @@ fig, ax = plt.subplots(figsize=(10, 6))
 colors = plt.cm.tab10.colors
 
 for i, (clip, path) in enumerate(sorted(runs.items())):
-    if not os.path.isfile(path):
+    if not path.is_file():
         print(f"skip: {path} missing")
         continue
 

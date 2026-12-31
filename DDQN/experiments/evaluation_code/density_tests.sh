@@ -5,6 +5,7 @@
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DQN_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 ROOT_DIR="$(cd "$DQN_DIR/.." && pwd)"
+PARENT_DIR="$(cd "$ROOT_DIR/.." && pwd)"
 cd "$DQN_DIR"
 
 MODEL="$DQN_DIR/models/dqn/highway_dqn_seed_42.pth"
@@ -21,7 +22,7 @@ mkdir -p "$OUT_DIR"
 
 for density in "${DENSITIES[@]}"; do
     echo "════ density=$density ════"
-    uv run main.py --mode test \
+    PYTHONPATH="$PARENT_DIR:$ROOT_DIR" uv run main.py --mode test \
         --model "$MODEL" \
         --n_episodes "$N_EVAL_EPISODES" \
         --density "$density" \

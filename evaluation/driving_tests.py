@@ -1,6 +1,5 @@
-# evaluation/compare_driving_tests.py
 """
-Plot test evaluation metrics (MEAN SUMMARY) for DDQN and/or PPO.
+Plot test evaluation metrics (MEAN SUMMARY) for DDQN and/or PPO (collision_reward=-1).
 
 Usage:
     # DDQN only
@@ -38,8 +37,8 @@ METRICS = [
 ]
 
 SOURCES = {
-    'DDQN': ROOT_DIR / 'DDQN' / 'experiments' / 'graph_data' / 'driving_tests' / 'driving_tests.txt',
-    'PPO':  ROOT_DIR / 'PPO'  / 'experiments' / 'graph_data' / 'driving_tests' / 'driving_tests.txt',
+    'DDQN': ROOT_DIR / 'DDQN' / 'experiments' / 'graph_data' / 'driving_tests' / 'driving_tests-1.txt',
+    'PPO':  ROOT_DIR / 'PPO'  / 'experiments' / 'graph_data' / 'driving_tests' / 'driving_tests-1.txt',
 }
 
 COLORS = {
@@ -108,13 +107,8 @@ def plot_driving_tests(selected: list[str]) -> None:
         ax.grid(axis='y', alpha=0.3)
 
     title_label = ' vs '.join(algos)
-    fig.suptitle(f'{title_label}; Test Evaluation ({ENV_NAME})', fontsize=14)
+    fig.suptitle(f'{title_label}; driving Evaluation ({ENV_NAME})', fontsize=14)
     plt.tight_layout()
-
-    slug = '_vs_'.join(a.lower() for a in algos)
-    out_path = SCRIPT_DIR / f'{slug}_driving_tests.png'
-    plt.savefig(out_path, dpi=150)
-    print(f"Saved plot to {out_path}")
     plt.show()
 
 

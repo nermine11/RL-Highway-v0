@@ -1,15 +1,15 @@
 # evaluation/graph_density.py
 
 """
-Usage: 
-# DQN only
-uv run python evaluation/graph_density.py --dqn
+Usage:
+# DDQN only
+uv run python density.py --ddqn
 
 # PPO only
-uv run python evaluation/graph_density.py --ppo
+uv run python density.py --ppo
 
 # Both side-by-side
-uv run python evaluation/graph_density.py --dqn --ppo
+uv run python density.py --ddqn --ppo
 """
 
 
@@ -35,11 +35,13 @@ METRICS = [
     'Collision Rate',
 ]
 
-# Matches your repo layout: DQN/ and ppo/
+# Matches your repo layout: DDQN/ and ppo/
 ALGO_SOURCES = {
-    'DQN': (ROOT_DIR / 'DQN' / 'experiments' / 'graph_data' / 'density_tests', 'dqn_density_{d}.txt'),
-    'PPO': (ROOT_DIR / 'ppo' / 'experiments' / 'graph_data' / 'density_tests', 'ppo_density_{d}.txt'),
+    'DDQN': (ROOT_DIR / 'DDQN' / 'experiments' / 'graph_data' / 'density_tests', 'dqn_density_{d}.txt'),
+    'PPO':  (ROOT_DIR / 'ppo'  / 'experiments' / 'graph_data' / 'density_tests', 'ppo_density_{d}.txt'),
 }
+
+
 def extract_mean(filepath: Path) -> dict[str, float]:
     """Read summary metrics only from the MEAN SUMMARY block."""
     vals: dict[str, float] = {}
@@ -131,23 +133,22 @@ def plot_densities(algos: list[str], densities=DENSITIES) -> None:
         fig.suptitle(f'{active_algos[0]} Density Evaluation; {ENV_NAME}', fontsize=14)
         plt.tight_layout()
 
-
     plt.show()
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Plot density evaluation metrics for DQN and/or PPO.')
-    parser.add_argument('--dqn', action='store_true', help='Plot DQN density test logs')
+    parser = argparse.ArgumentParser(description='Plot density evaluation metrics for DDQN and/or PPO.')
+    parser.add_argument('--ddqn', action='store_true', help='Plot DDQN density test logs')
     parser.add_argument('--ppo', action='store_true', help='Plot PPO density test logs')
     args = parser.parse_args()
 
     selected = []
-    if args.dqn:
-        selected.append('DQN')
+    if args.ddqn:
+        selected.append('DDQN')
     if args.ppo:
         selected.append('PPO')
     if not selected:
-        parser.error('Pass at least one flag: --dqn and/or --ppo')
+        parser.error('Pass at least one flag: --ddqn and/or --ppo')
 
     plot_densities(selected)
 
